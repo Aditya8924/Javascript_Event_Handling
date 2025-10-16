@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Background Color Changer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            transition: background-color 0.3s ease;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        #colorButton {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-weight: bold;
+        }
+
+        #colorButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        #colorButton:active {
+            transform: translateY(0);
+        }
+
+        #colorDisplay {
+            margin-top: 1rem;
+            font-size: 16px;
+            color: #666;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Random Background Color Changer</h1>
+        <button id="colorButton">Change Background Color</button>
+        <div id="colorDisplay">Current Color: #f0f0f0</div>
+    </div>
+
+    <script>
+        // Function to generate a random hex color
+        function generateRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // Function to change background color
+        function changeBackgroundColor() {
+            const randomColor = generateRandomColor();
+            document.body.style.backgroundColor = randomColor;
+            
+            // Update the color display
+            const colorDisplay = document.getElementById('colorDisplay');
+            colorDisplay.textContent = `Current Color: ${randomColor}`;
+            
+            // Optional: Add a subtle animation effect
+            document.body.style.transform = 'scale(1.01)';
+            setTimeout(() => {
+                document.body.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Add event listener to the button
+        document.addEventListener('DOMContentLoaded', function() {
+            const button = document.getElementById('colorButton');
+            button.addEventListener('click', changeBackgroundColor);
+        });
+
+        // Optional: Allow spacebar to trigger color change
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space') {
+                event.preventDefault();
+                changeBackgroundColor();
+            }
+        });
+    </script>
+</body>
+</html>
